@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ledgerline" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#0D6B57</item>
+        <item name="colorPrimaryDark">#0D6B57</item>
+        <item name="colorAccent">#0D6B57</item>
+    </style>
+</resources>
