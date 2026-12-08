@@ -14,6 +14,12 @@
 [data-theme=dark]{--bg:#0d1412;--surface:#141d1a;--ink:#e5eee9;--muted:#8fa19a;--line:#25332e;--line-strong:#33443e;--accent:#4cc3a4;--accent-ink:#052019;--accent-soft:#163a31;--series2:#e08e4d;--good:#5fd08e;--good-soft:#163425;--warn:#e6b44d;--warn-soft:#3a2c0e;--bad:#ff8a80;--bad-soft:#3d1c19;--info:#8ab8f2;--info-soft:#17283f;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.landing{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+.landing-box{text-align:center;max-width:320px}
+.landing-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:18px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px}
+.landing h1{margin:0;font-size:28px}
+.landing-by{color:var(--muted);margin:6px 0 26px}
+.landing .btn{min-width:170px;padding:12px 22px;font-size:15px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2{margin:0;line-height:1.25}
 h1{font-size:22px;font-weight:650}
@@ -126,6 +132,14 @@ tr.group td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upp
 </style>
 </head>
 <body>
+<div class="landing" id="landing">
+  <div class="landing-box">
+    <div class="landing-logo">PL</div>
+    <h1>PrimeLedger</h1>
+    <p class="landing-by">Created by PK Group</p>
+    <button class="btn primary" id="landing-go" type="button">Open</button>
+  </div>
+</div>
 <div class="app"><div class="shell">
   <aside class="rail">
     <div class="brand"><b>PrimeLedger</b><small class="credit">Created by PK Group</small><select id="co-sel" aria-label="Company"></select><button class="btn sm" id="home-btn" type="button" data-act="go" data-v="dashboard"></button></div>
@@ -304,7 +318,13 @@ function openDocs(kind){return listOf(kind).filter(function(d){return !d.void}).
 function sumBal(arr){return r2(arr.reduce(function(s,x){return s+x.i.bal},0))}
 function monthStart(off){var n=new Date();return iso(new Date(n.getFullYear(),n.getMonth()+(off||0),1))}
 function monthEnd(off){var n=new Date();return iso(new Date(n.getFullYear(),n.getMonth()+(off||0)+1,0))}
-var NAV=[['dashboard'],['invoices'],['bills'],['contacts'],['sep'],['journal'],['accounts'],['reports'],['sep'],['settings']];
+var TXU={
+en:{users:'Users',newUser:'New user',uname:'Name',role:'Role',roleAdmin:'Administrator',roleAcc:'Accountant',roleView:'Viewer',usersSub:'People who can sign in to these books',noUsers:'No users yet. Add the people who will use these books.',roleHelp:'Administrator: everything, including users, settings, backups and restores. Accountant: invoices, bills, journal and reports. Viewer: reports only.',errName:'Enter the user\'s name.'},
+ml:{users:'ഉപയോക്താക്കൾ',newUser:'പുതിയ ഉപയോക്താവ്',uname:'പേര്',role:'റോൾ',roleAdmin:'അഡ്മിനിസ്ട്രേറ്റർ',roleAcc:'അക്കൗണ്ടന്റ്',roleView:'വ്യൂവർ',usersSub:'ഈ ബുക്കുകളിൽ സൈൻ ഇൻ ചെയ്യാൻ കഴിയുന്നവർ',noUsers:'ഇതുവരെ ഉപയോക്താക്കളില്ല. ഈ ബുക്കുകൾ ഉപയോഗിക്കുന്നവരെ ചേർക്കുക.',roleHelp:'അഡ്മിനിസ്ട്രേറ്റർ: എല്ലാം, ഉപയോക്താക്കൾ, സെറ്റിങ്സ്, ബാക്കപ്പ് എന്നിവ ഉൾപ്പെടെ. അക്കൗണ്ടന്റ്: ഇൻവോയ്സ്, ബിൽ, ജേർണൽ, റിപ്പോർട്ട്. വ്യൂവർ: റിപ്പോർട്ട് മാത്രം.',errName:'ഉപയോക്താവിന്റെ പേര് നൽകുക.'},
+ar:{users:'المستخدمون',newUser:'مستخدم جديد',uname:'الاسم',role:'الدور',roleAdmin:'مدير',roleAcc:'محاسب',roleView:'عارض',usersSub:'الأشخاص الذين يمكنهم الدخول إلى هذه الدفاتر',noUsers:'لا يوجد مستخدمون بعد.',roleHelp:'مدير: كل شيء. محاسب: الفواتير والجداول والقيود والتقارير. عارض: التقارير فقط.',errName:'أدخل اسم المستخدم.'}
+};
+Object.keys(TXU).forEach(function(l){Object.assign(TX[l],TXU[l])});
+var NAV=[['dashboard'],['invoices'],['bills'],['contacts'],['sep'],['journal'],['accounts'],['reports'],['users'],['sep'],['settings']];
 function renderNav(){
   var od=openDocs('inv').filter(function(x){return x.i.st==='Overdue'}).length;
   $('#nav').innerHTML=NAV.map(function(v){
@@ -334,7 +354,7 @@ function render(){
   }
   renderCompanies();
   renderNav();
-  var fn={dashboard:vDash,invoices:function(){return vDocs('inv')},bills:function(){return vDocs('bill')},contacts:vContacts,journal:vJournal,accounts:vAccounts,reports:vReports,settings:vSettings}[ui.view]||vDash;
+  var fn={dashboard:vDash,invoices:function(){return vDocs('inv')},bills:function(){return vDocs('bill')},contacts:vContacts,journal:vJournal,accounts:vAccounts,reports:vReports,users:vUsers,settings:vSettings}[ui.view]||vDash;
   $('#view').innerHTML=fn();
   applyRole();
 }
@@ -557,6 +577,31 @@ function contactForm(id,type){
      if(id){Object.assign(c,o);if(!inUse)c.type=$('#c-t',f).value}
      else{o.id=uid();o.type=$('#c-t',f).value;b.contacts.push(o);c=o}
      audit('contact',n);
+   }});
+}
+
+/* ---------- users ---------- */
+function roleName(r){return t(r==='admin'?'roleAdmin':r==='acc'?'roleAcc':'roleView')}
+function vUsers(){
+  var us=bk().users||[];
+  var list=us.length?'<div class="scroll"><table><thead><tr><th>'+t('uname')+'</th><th>'+t('email')+'</th><th>'+t('role')+'</th><th></th></tr></thead><tbody>'+
+    us.map(function(u){return '<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.email)+'</td><td>'+esc(roleName(u.role))+'</td><td class="num"><button class="btn sm" data-act="edituser" data-id="'+u.id+'">'+t('edit')+'</button></td></tr>'}).join('')+'</tbody></table></div>'
+    :'<div class="empty">'+t('noUsers')+'</div>';
+  return head(t('users'),t('usersSub'),'<button class="btn primary" data-act="newuser">'+t('newUser')+'</button>')+'<div class="panel" id="list">'+list+'</div>';
+}
+function userForm(id){
+  var b=bk();b.users=b.users||[];
+  var u=id?(b.users.find(function(x){return x.id===id})||{}):{name:'',email:'',role:'acc'};
+  modal(id?t('edit'):t('newUser'),
+   '<div class="field"><label for="u-n">'+t('uname')+'</label><input id="u-n" value="'+esc(u.name||'')+'"></div>'+
+   '<div class="field"><label for="u-e">'+t('email')+'</label><input id="u-e" type="email" value="'+esc(u.email||'')+'"></div>'+
+   '<div class="field"><label for="u-r">'+t('role')+'</label><select id="u-r"><option value="admin"'+(u.role==='admin'?' selected':'')+'>'+t('roleAdmin')+'</option><option value="acc"'+(!u.role||u.role==='acc'?' selected':'')+'>'+t('roleAcc')+'</option><option value="view"'+(u.role==='view'?' selected':'')+'>'+t('roleView')+'</option></select></div>'+
+   '<p class="muted">'+t('roleHelp')+'</p>',
+   {onSave:function(f){
+     var n=$('#u-n',f).value.trim();if(!n)throw new Error(t('errName'));
+     var o={name:n,email:$('#u-e',f).value.trim(),role:$('#u-r',f).value};
+     if(id)Object.assign(u,o);else{o.id=uid();b.users.push(o)}
+     audit('user',n);
    }});
 }
 
@@ -826,6 +871,8 @@ document.addEventListener('click',function(ev){
     if(a==='newcontact-customer'){contactForm(null,'customer');return}
     if(a==='newcontact-vendor'){contactForm(null,'vendor');return}
     if(a==='editcontact'){contactForm(id);return}
+    if(a==='newuser'){userForm();return}
+    if(a==='edituser'){userForm(id);return}
     if(a==='newacct'){acctForm();return}
     if(a==='editacct'){acctForm(id);return}
     if(a==='newje'){jeForm();return}
@@ -887,6 +934,7 @@ S.theme=S.theme||'system';
 LANG=S.lang||'en';
 if(!S.curId&&S.companies.length)S.curId=S.companies[0].id;
 S.companies.forEach(function(c){if(!S.books[c.id])S.books[c.id]=newBook()});
+document.getElementById('landing-go').onclick=function(){document.getElementById('landing').hidden=true;go('dashboard')};
 render();
 if(isLocked())showLock();
 })();
