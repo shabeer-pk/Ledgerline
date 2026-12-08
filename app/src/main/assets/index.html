@@ -128,7 +128,7 @@ tr.group td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upp
 <body>
 <div class="app"><div class="shell">
   <aside class="rail">
-    <div class="brand"><b>PrimeLedger</b><small class="credit">Created by PK Group</small><select id="co-sel" aria-label="Company"></select></div>
+    <div class="brand"><b>PrimeLedger</b><small class="credit">Created by PK Group</small><select id="co-sel" aria-label="Company"></select><button class="btn sm" id="home-btn" type="button" data-act="go" data-v="dashboard"></button></div>
     <nav class="nav" id="nav"></nav>
   </aside>
   <main id="view" aria-live="polite"><div class="empty">Loading…</div></main>
@@ -326,6 +326,7 @@ function applyTheme(){
 }
 function render(){
   applyTheme();
+  var hb=document.getElementById('home-btn');if(hb)hb.textContent=t('dashboard');
   if(!S.companies.length){
     $('#nav').innerHTML='';$('#co-sel').innerHTML='';
     $('#view').innerHTML=head(t('newCompany'),t('createFirst'),'<button class="btn primary" data-act="newco">'+t('newCompany')+'</button>');
@@ -804,6 +805,8 @@ function showLock(){
 }
 function unlockOk(){ui.unlocked=true;ui.last=Date.now();$('#lock').hidden=true;$('#lock').innerHTML='';render()}
 function go(v){ui.view=v;ui.q='';ui.st='all';render()}
+// Used by the Android back button: close a dialog, else go Home, else let the app exit.
+window.appBack=function(){if(document.querySelector('.overlay')){closeModal();return true}if(ui.view!=='dashboard'){go('dashboard');return true}return false};
 function confirmVoid(fn){confirmBox(t('voidConfirm'),t('voidIt'),fn)}
 
 /* ---------- events ---------- */

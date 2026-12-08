@@ -104,11 +104,13 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) {
-            web.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        // Ask the page first: it closes an open dialog or returns to Home.
+        // It answers "false" only when nothing is left to go back to.
+        web.evaluateJavascript("(window.appBack && window.appBack()) ? 'true' : 'false'", value -> {
+            if (!"\"true\"".equals(value) && !"true".equals(value)) {
+                finish();
+            }
+        });
     }
 
     private void toast(final String msg) {
