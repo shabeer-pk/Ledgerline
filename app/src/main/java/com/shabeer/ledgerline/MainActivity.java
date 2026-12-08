@@ -98,7 +98,7 @@ public class MainActivity extends AppCompatActivity {
         public void print() {
             runOnUiThread(() -> {
                 PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
-                pm.print("Ledgerline", web.createPrintDocumentAdapter("Ledgerline"),
+                pm.print("PrimeLedger", web.createPrintDocumentAdapter("PrimeLedger"),
                         new PrintAttributes.Builder()
                                 .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
                                 .build());

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d6b57">
-<title>Ledgerline</title>
-<meta name="claude:search" content="Ledgerline is a bookkeeping app for small businesses: invoices, bills, journal entries, chart of accounts and reports, with multiple companies, SAR and other currencies, tax codes, English, Arabic and Malayalam, PIN or fingerprint lock, audit log and local backup. Other names: accounting app, ledger, invoice manager.">
+<title>PrimeLedger</title>
+<meta name="claude:search" content="PrimeLedger is a bookkeeping app for small businesses: invoices, bills, journal entries, chart of accounts and reports, with multiple companies, SAR and other currencies, tax codes, English, Arabic and Malayalam, PIN or fingerprint lock, audit log and local backup. Other names: accounting app, ledger, invoice manager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
@@ -126,7 +126,7 @@ tr.group td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upp
 <body>
 <div class="app"><div class="shell">
   <aside class="rail">
-    <div class="brand"><b>Ledgerline</b><select id="co-sel" aria-label="Company"></select></div>
+    <div class="brand"><b>PrimeLedger</b><select id="co-sel" aria-label="Company"></select></div>
     <nav class="nav" id="nav"></nav>
   </aside>
   <main id="view" aria-live="polite"><div class="empty">Loading…</div></main>
@@ -731,7 +731,7 @@ function setPin(pin){
 function checkPin(pin){return sha(S.lock.salt+'|'+pin).then(function(h){return h===S.lock.pin})}
 function bioRegister(){
   if(!window.PublicKeyCredential)return Promise.reject(new Error(t('noBio')));
-  return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Ledgerline'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'owner',displayName:'Owner'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}})
+  return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PrimeLedger'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'owner',displayName:'Owner'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}})
     .then(function(c){S.lock.bio=b64(new Uint8Array(c.rawId));audit('security','fingerprint set');save()});
 }
 function bioVerify(){
@@ -774,7 +774,7 @@ function restoreForm(){
        return txt;
      }).then(function(plain){
        var data=JSON.parse(plain);
-       if(!data||!Array.isArray(data.companies)||!data.books)throw new Error('Not a Ledgerline backup.');
+       if(!data||!Array.isArray(data.companies)||!data.books)throw new Error('Not a PrimeLedger backup.');
        var lock=S.lock;S=data;S.lock=S.lock||lock;S.audit=S.audit||[];save();
        LANG=S.lang||LANG;
      });
@@ -796,7 +796,7 @@ function pinForm(){
 function isLocked(){return !!(S.lock.pin||S.lock.bio)&&!ui.unlocked}
 function showLock(){
   var L=$('#lock');L.hidden=false;
-  L.innerHTML='<div class="panel"><h1>Ledgerline</h1><div class="field"><label for="lk-p">'+t('enterPin')+'</label><input id="lk-p" type="password" inputmode="numeric" autocomplete="off"></div><div class="err" id="lk-e" hidden></div>'+
+  L.innerHTML='<div class="panel"><h1>PrimeLedger</h1><div class="field"><label for="lk-p">'+t('enterPin')+'</label><input id="lk-p" type="password" inputmode="numeric" autocomplete="off"></div><div class="err" id="lk-e" hidden></div>'+
    '<button class="btn primary" data-act="unlockPin">'+t('unlock')+'</button>'+(S.lock.bio&&window.PublicKeyCredential?'<button class="btn" data-act="unlockBio">'+t('bio')+'</button>':'')+'</div>';
   setTimeout(function(){var i=$('#lk-p');if(i)i.focus()},50);
 }
