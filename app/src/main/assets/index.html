@@ -26,6 +26,7 @@ textarea{min-height:64px;resize:vertical}
 .rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:14px;min-width:0}
 .brand b{font-size:17px;display:block}
 .brand select{margin-top:6px}
+.brand .credit{display:block;font-size:11px;opacity:.7;margin-top:2px}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:0;background:none;border-radius:6px;color:var(--muted);cursor:pointer;font-weight:500;text-align:start}
 .nav button:hover{background:var(--accent-soft);color:var(--ink)}
@@ -126,7 +127,7 @@ tr.group td{font-weight:600;color:var(--muted);font-size:12px;text-transform:upp
 <body>
 <div class="app"><div class="shell">
   <aside class="rail">
-    <div class="brand"><b>PrimeLedger</b><select id="co-sel" aria-label="Company"></select></div>
+    <div class="brand"><b>PrimeLedger</b><small class="credit">Created by PK Group</small><select id="co-sel" aria-label="Company"></select></div>
     <nav class="nav" id="nav"></nav>
   </aside>
   <main id="view" aria-live="polite"><div class="empty">Loading…</div></main>
