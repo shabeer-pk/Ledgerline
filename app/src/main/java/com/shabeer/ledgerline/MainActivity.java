@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
+import android.webkit.ConsoleMessage;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -49,6 +52,18 @@ public class MainActivity extends AppCompatActivity {
         s.setDatabaseEnabled(true);
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
+        WebView.setWebContentsDebuggingEnabled(true);
+
+        // Show page errors on screen so a blank page can be diagnosed without a computer.
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    toast("JS error: " + m.message());
+                }
+                return true;
+            }
+        });
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -57,7 +72,15 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    toast("Page failed: " + error.getDescription());
+                }
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
+                toast("Page loaded");
                 // Route window.print() and blob downloads through the native bridge.
                 view.evaluateJavascript(
                     "(function(){" +
