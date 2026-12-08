@@ -346,6 +346,7 @@ function applyTheme(){
 }
 function render(){
   applyTheme();
+  save(); // every change ends in a render, so this keeps the data on the phone
   var hb=document.getElementById('home-btn');if(hb)hb.textContent=t('dashboard');
   if(!S.companies.length){
     $('#nav').innerHTML='';$('#co-sel').innerHTML='';
